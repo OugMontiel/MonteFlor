@@ -15,7 +15,6 @@ const SeleccionNav = ref("MonteFlor");
 const logoSrc = computed(() => NavConstante[SeleccionNav.value].logo.src);
 const logoAlt = computed(() => NavConstante[SeleccionNav.value].logo.alt);
 const Name = computed(() => NavConstante[SeleccionNav.value].label);
-const currentTabs = computed(() => NavConstante[SeleccionNav.value].tabs);
 
 // Métodos de navegación
 function irAInicio() {
@@ -77,14 +76,6 @@ function handleNavigation(navItem) {
         <Divider layout="vertical" />
         <Button :icon="isDark ? 'pi pi-sun' : 'pi pi-moon'" outlined @click="toggleTheme" :title="isDark ? 'Tema claro' : 'Tema oscuro'" />
       </div>
-    </div>
-
-    <!-- Tab de Navegacion dinámicos-->
-    <div class="flex items-center gap-2">
-      <template v-for="(tab, index) in currentTabs" :key="tab.id">
-        <a class="linksNav" :href="`#${tab.id}`">{{ tab.label }}</a>
-        <Divider layout="vertical" v-if="index < currentTabs.length - 1" />
-      </template>
     </div>
   </header>
 </template>
