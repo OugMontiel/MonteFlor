@@ -2,7 +2,7 @@ import {createRouter, createWebHistory} from "vue-router";
 
 // Rutas Principales
 import Home from "@/views/paginaWeb/home.vue";
-import HomeMonyMonty from "@/feature/monymonty/home.vue";
+import LandingMonyMonty from "@/feature/monymonty/landing/LandingMonyMonty.vue";
 
 import Document from "@/views/paginaDocumentacion/documentation.vue";
 // Rutas hijas de Documentacion
@@ -28,11 +28,6 @@ const router = createRouter({
           redirect: "/MonyMonty",
         },
         {
-          path: "MonyMonty",
-          name: "MonyMonty",
-          component: HomeMonyMonty,
-        },
-        {
           path: "MonteFlor",
           name: "MonteFlor",
           component: EnConstruccion,
@@ -48,6 +43,13 @@ const router = createRouter({
           component: EnConstruccion,
         },
       ],
+    },
+
+    // Landing pública de MonyMonty (trae su propio header y footer)
+    {
+      path: "/MonyMonty",
+      name: "MonyMonty",
+      component: LandingMonyMonty,
     },
 
     // Vista estática de la documentación
