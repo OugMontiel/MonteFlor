@@ -1,5 +1,4 @@
 <script setup>
-import AsistenteIaSection from "./components/AsistenteIaSection.vue";
 import CifrasSection from "./components/CifrasSection.vue";
 import CtaFinalSection from "./components/CtaFinalSection.vue";
 import HeroSection from "./components/HeroSection.vue";
@@ -31,7 +30,6 @@ const {activa, irA} = useScrollSpy({
       <HeroSection @navegar="irA" />
       <MarqueeCuentas />
       <ProductoSection />
-      <AsistenteIaSection />
       <PasosSection />
       <CifrasSection />
       <PlanesSection />

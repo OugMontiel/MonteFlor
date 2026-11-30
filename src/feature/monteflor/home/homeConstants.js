@@ -86,7 +86,6 @@ export const PRODUCTOS = {
       "Registra tus gastos en segundos, pregunta “¿me alcanza?” antes de comprar y aprende a decidir mejor con un asistente que habla tu idioma.",
     puntos: [
       {icono: "wallet", texto: "Todas tus cuentas en un solo lugar"},
-      {icono: "sparkles", texto: "Asistente con IA para tus dudas"},
       {icono: "school", texto: "Ruta de aprendizaje financiero"},
     ],
   },

@@ -27,7 +27,6 @@ export const RUTAS_APP = {
 export const TIEMPOS = {
   rotacionPalabra: 2600,
   rotacionProducto: 5000,
-  pensandoIa: 1100,
   bloqueoScroll: 900,
   vueloCarrito: 750,
   reboteCarrito: 450,
@@ -57,7 +56,6 @@ export const CARD_DT = {
 // ---------- Navegación ----------
 export const SECCIONES_NAV = [
   {id: "producto", etiqueta: "Producto"},
-  {id: "ia", etiqueta: "Asistente IA"},
   {id: "aprende", etiqueta: "Aprende"},
   {id: "planes", etiqueta: "Planes"},
   {id: "preguntas", etiqueta: "Preguntas"},
@@ -241,81 +239,6 @@ export const PRODUCTO = {
         },
       ],
     },
-    {
-      titulo: "Pregúntale a la IA",
-      resumen: "“¿Me alcanza?” antes de comprar y avisos antes de que te pases.",
-      icono: "sparkles",
-      fondo: "color-mix(in srgb, var(--p-mm-ai) 14%, transparent)",
-      color: "var(--p-mm-ai)",
-      halo: "var(--p-mm-ai-soft)",
-      insignia: "Asistente IA",
-      encabezado: "¿Me alcanza para unos tenis de $ 300.000?",
-      filas: [
-        {
-          titulo: "Gustos disponibles",
-          detalle: "Octubre",
-          valor: "$ 422.200",
-          fondo: "var(--p-mm-income)",
-          icono: "wallet",
-          color: "var(--p-mm-ink)",
-        },
-        {
-          titulo: "Después de comprar",
-          detalle: "Unos $ 5.300 al día",
-          valor: "$ 122.200",
-          fondo: "var(--p-mm-warning)",
-          icono: "time",
-          color: "var(--p-mm-warning)",
-        },
-        {
-          titulo: "Tus metas",
-          detalle: "Cartagena sigue en diciembre",
-          valor: "Sin cambio",
-          fondo: "var(--p-mm-cat-sky)",
-          icono: "flag",
-          color: "var(--p-mm-income)",
-        },
-      ],
-    },
-  ],
-};
-
-// ---------- Asistente IA ----------
-export const ASISTENTE_IA = {
-  etiqueta: "Asistente IA · Max",
-  titulo: "Pregúntale antes de comprar.",
-  descripcion:
-    "Dile lo que gastaste con una nota de voz, por la app o por WhatsApp. Y antes de una compra, pregúntale si te alcanza: revisa tu mes, tus metas y tus deudas con tus números reales.",
-  beneficios: [
-    {icono: "mic", texto: "Registro por voz y WhatsApp"},
-    {icono: "help-circle", texto: "“¿Me alcanza?” con tus números"},
-    {icono: "shield-checkmark", texto: "Nunca ve tu nombre ni tus números de cuenta"},
-  ],
-  nota: "Pruébalo en Pro: 20 registros por voz y 3 consultas al mes.",
-  remitente: "MonyMonty",
-  rol: "· asistente",
-  consultas: [
-    {
-      atajo: "Tenis",
-      pregunta: "¿Me alcanza para unos tenis de 300 mil?",
-      veredicto: "Sí, con cuidado",
-      severidad: "success",
-      respuesta: "Te quedan $ 422.200 para gustos. Después te quedarían unos $ 5.300 al día hasta fin de mes.",
-    },
-    {
-      atajo: "Celular",
-      pregunta: "¿Me alcanza un celular de 1 millón 800?",
-      veredicto: "Mejor espera",
-      severidad: "warn",
-      respuesta: "Hoy atrasaría tu viaje 3 meses. Si lo aplazas 3 meses, lo pagas de contado sin deuda.",
-    },
-    {
-      atajo: "Domicilios",
-      pregunta: "¿Cuánto llevo en domicilios este mes?",
-      veredicto: "Te cuento",
-      severidad: "info",
-      respuesta: "Llevas $ 141.000 en 5 pedidos. Es el 36 % de lo que gastas en Comida.",
-    },
   ],
 };
 
@@ -389,7 +312,7 @@ export const PLANES = {
       destacado: true,
       cta: "Probar 7 días",
       etiqueta: {texto: "Más elegido", severidad: "warn"},
-      beneficios: ["Todo Basic sin límites", "Aprende completo y talleres", "Prueba de la IA cada mes"],
+      beneficios: ["Todo Basic sin límites", "Aprende completo y talleres"],
     },
     {
       id: "max",
@@ -397,13 +320,12 @@ export const PLANES = {
       mensual: "$ 29.900",
       anual: "$ 269.900",
       equivalente: "$ 22.492",
-      descripcion: "Tu asistente con IA, sin límites.",
+      descripcion: "Todo lo de Pro, sin límites.",
       color: "var(--p-mm-ai)",
       borde: "var(--p-mm-ai)",
       destacado: false,
       cta: "Probar 7 días",
-      etiqueta: {texto: "Con IA", severidad: "contrast"},
-      beneficios: ["Todo lo de Pro", "IA sin límite: voz y “¿me alcanza?”", "Registro por WhatsApp y avisos"],
+      beneficios: ["Todo lo de Pro"],
     },
   ],
 };
@@ -440,12 +362,6 @@ export const PREGUNTAS = {
       pregunta: "¿Funciona con mi banco, mi billetera digital y el efectivo?",
       respuesta:
         "Sí, en cualquier país y moneda. Creas una cuenta por cada lugar donde tienes plata: banco, billetera digital, cooperativa o efectivo, y ves todo junto.",
-    },
-    {
-      icono: "sparkles",
-      pregunta: "¿Qué hace la IA con mis datos?",
-      respuesta:
-        "Solo usa montos, fechas y categorías para responderte. Nunca recibe tu nombre, documento ni números de cuenta, y las notas de voz se borran al transcribirlas.",
     },
     {
       icono: "card",
@@ -488,7 +404,6 @@ export const FOOTER = [
     titulo: "Producto",
     enlaces: [
       {texto: "Cómo funciona", href: "#producto"},
-      {texto: "Asistente IA", href: "#ia"},
       {texto: "Planes", href: "#planes"},
     ],
   },
