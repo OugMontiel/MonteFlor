@@ -52,7 +52,7 @@ export const HERO = {
 export const NOSOTROS = {
   sobretitulo: "Nosotros",
   titulo: "Construimos con calma, para durar.",
-  descripcion: "Somos un equipo pequeño que prefiere hacer pocas cosas y hacerlas bien.",
+  descripcion: "Somos un equipo que prefiere hacer pocas cosas y hacerlas bien.",
   pilares: [
     {
       icono: "people",

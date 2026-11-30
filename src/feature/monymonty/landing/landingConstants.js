@@ -73,7 +73,7 @@ export const HERO = {
   ctaPrincipal: "Empezar gratis",
   ctaSecundario: "Ver cómo funciona",
   garantias: [
-    {icono: "checkmark-circle", texto: "14 días de Pro gratis"},
+    {icono: "checkmark-circle", texto: "14 días gratis"},
     {icono: "shield-checkmark", texto: "No pedimos claves del banco"},
   ],
 };
@@ -102,14 +102,14 @@ export const HERO_FLOTANTES = {
     detalle: "Comida · Billetera · 1:12 p. m.",
   },
   consulta: {
-    pregunta: "¿Me alcanza para unos tenis?",
-    veredicto: "Sí, con cuidado",
-    detalle: "te quedan $ 5.300 al día",
+    pregunta: "¿Puedo salir a cenar hoy?",
+    veredicto: "Sí, sin problema",
+    detalle: "te quedan $ 58.500 para gustos",
   },
   presupuesto: {
     titulo: "Presupuesto de octubre",
     porcentaje: 56,
-    detalle: "Puedes gastar $ 79.800 al día",
+    detalle: "Disponibles: $ 470.000 de $ 1.450.000",
   },
 };
 
@@ -121,10 +121,9 @@ export const MARQUEE = {
     {icono: "phone-portrait", texto: "Billeteras digitales"},
     {icono: "cash", texto: "Efectivo"},
     {icono: "card", texto: "Tarjetas"},
-    {icono: "business", texto: "Cooperativas"},
     {icono: "flag", texto: "Ahorros"},
     {icono: "people", texto: "Préstamos"},
-    {icono: "globe", texto: "Varias monedas"},
+    {icono: "globe", texto: "Divisas"},
   ],
 };
 
@@ -153,7 +152,7 @@ export const PRODUCTO = {
           color: "var(--p-mm-ink)",
         },
         {
-          titulo: "Pago cliente — diseño web",
+          titulo: "Pago de un cliente",
           detalle: "Negocio · Banco",
           valor: "+ $ 1.200.000",
           fondo: "var(--p-mm-cat-green)",
@@ -183,7 +182,7 @@ export const PRODUCTO = {
         {
           titulo: "Presupuesto",
           detalle: "56 % usado · día 8 de 31",
-          valor: "$ 79.800/día",
+          valor: "$ 790.800/Mes",
           fondo: "var(--p-mm-brand)",
           icono: "pie-chart",
           color: "var(--p-mm-ink)",
@@ -336,7 +335,7 @@ export const PASOS = {
 export const CIFRAS = [
   {valor: "5 s", etiqueta: "para registrar un gasto"},
   {valor: "15", etiqueta: "niveles de educación financiera"},
-  {valor: "7 días", etiqueta: "para probar cualquier plan"},
+  {valor: "7 días", etiqueta: "para probar"},
 ];
 
 // ---------- Planes ----------
@@ -348,7 +347,7 @@ export const PLANES = {
     {valor: "anual", etiqueta: "Anual · ahorra hasta 28 %"},
   ],
   aviso:
-    "Precios de ejemplo en pesos colombianos, impuestos incluidos; en tu país los ves en tu moneda. Paga con tarjeta o con el método local de tu país. Cancela cuando quieras.",
+    "Paga con tarjeta o con el método local de tu país. Cancela cuando quieras.",
   lista: [
     {
       id: "free",
@@ -478,7 +477,7 @@ export const CTA = {
   iniciarSesion: "Iniciar sesión",
   crearCuenta: "Crear cuenta",
   tituloFinal: "Tu primer movimiento está a un clic.",
-  descripcionFinal: "Crea tu cuenta en menos de un minuto y prueba Pro 7 días sin pagar.",
+  descripcionFinal: "Crea tu cuenta en menos de un minuto y prueba Pro 14 días sin pagar.",
   navegacion: "Secciones",
   abrirMenu: "Ver secciones",
 };
