@@ -2,6 +2,7 @@ import {DateTime} from "luxon";
 
 import logoMonyMonty from "@/assets/img/MonyMontySinFondo3.png";
 import isotipoMonyMonty from "@/assets/img/MonyMontySinFondo2.png";
+import {MOSTRAR_DOCS} from "@/config/entorno.js";
 
 // ---------- Metadatos y enlaces ----------
 const URL_APP = import.meta.env.VITE_MONYMONTY_APP_URL ?? "";
@@ -21,6 +22,11 @@ export const RUTAS_APP = {
   terminos: `${URL_APP}/terminos`,
   privacidad: `${URL_APP}/privacidad`,
   mentores: `${URL_APP}/mentores`,
+};
+
+// Rutas internas del sitio (vue-router)
+export const RUTAS_SITIO = {
+  documentacion: "/documentacion/MonyMonty",
 };
 
 // ---------- Tiempos de animación (ms) ----------
@@ -269,8 +275,7 @@ export const PLANES = {
     {valor: "mensual", etiqueta: "Mensual"},
     {valor: "anual", etiqueta: "Anual · ahorra hasta 28 %"},
   ],
-  aviso:
-    "Paga con tarjeta o con el método local de tu país. Cancela cuando quieras.",
+  aviso: "Paga con tarjeta o con el método local de tu país. Cancela cuando quieras.",
   lista: [
     {
       id: "free",
@@ -289,23 +294,23 @@ export const PLANES = {
     {
       id: "basic",
       nombre: "Basic",
-      mensual: "$ 6.900",
-      anual: "$ 59.900",
-      equivalente: "$ 4.992",
+      mensual: "",
+      anual: "",
+      equivalente: "",
       descripcion: "Para planear el mes, salir de deudas y ahorrar.",
       color: "var(--p-mm-info)",
       borde: "var(--p-mm-line)",
       destacado: false,
       cta: "Probar 7 días",
       etiqueta: null,
-      beneficios: ["Presupuesto, deudas y metas", "Natilleras y ahorro en grupo", "Reportes · Aprende 1 al 8"],
+      beneficios: ["Presupuesto, deudas y metas", "Ahorro en grupo", "Reportes · Aprende 1 al 8"],
     },
     {
       id: "pro",
       nombre: "Pro",
-      mensual: "$ 16.900",
-      anual: "$ 149.900",
-      equivalente: "$ 12.492",
+      mensual: "",
+      anual: "",
+      equivalente: "",
       descripcion: "Todo el contenido, talleres y modo independiente.",
       color: "var(--p-mm-brand-ink)",
       borde: "var(--p-mm-brand-strong)",
@@ -317,9 +322,9 @@ export const PLANES = {
     {
       id: "max",
       nombre: "Max",
-      mensual: "$ 29.900",
-      anual: "$ 269.900",
-      equivalente: "$ 22.492",
+      mensual: "",
+      anual: "",
+      equivalente: "",
       descripcion: "Todo lo de Pro, sin límites.",
       color: "var(--p-mm-ai)",
       borde: "var(--p-mm-ai)",
@@ -405,6 +410,7 @@ export const FOOTER = [
     enlaces: [
       {texto: "Cómo funciona", href: "#producto"},
       {texto: "Planes", href: "#planes"},
+      ...(MOSTRAR_DOCS ? [{texto: "Documentación", ruta: RUTAS_SITIO.documentacion}] : []),
     ],
   },
   {

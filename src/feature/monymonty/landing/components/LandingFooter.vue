@@ -1,4 +1,6 @@
 <script setup>
+import {RouterLink} from "vue-router";
+
 import {FOOTER, MARCA} from "../landingConstants.js";
 
 const emit = defineEmits(["navegar"]);
@@ -26,15 +28,19 @@ function alNavegar(evento, href) {
         :aria-label="grupo.titulo"
       >
         <b>{{ grupo.titulo }}</b>
-        <a
-          v-for="enlace in grupo.enlaces"
-          :key="enlace.texto"
-          :href="enlace.href"
-          class="text-(--p-mm-ink-muted) no-underline hover:text-(--p-mm-ink)"
-          @click="alNavegar($event, enlace.href)"
-        >
-          {{ enlace.texto }}
-        </a>
+        <template v-for="enlace in grupo.enlaces" :key="enlace.texto">
+          <RouterLink v-if="enlace.ruta" :to="enlace.ruta" class="text-(--p-mm-ink-muted) no-underline hover:text-(--p-mm-ink)">
+            {{ enlace.texto }}
+          </RouterLink>
+          <a
+            v-else
+            :href="enlace.href"
+            class="text-(--p-mm-ink-muted) no-underline hover:text-(--p-mm-ink)"
+            @click="alNavegar($event, enlace.href)"
+          >
+            {{ enlace.texto }}
+          </a>
+        </template>
       </nav>
     </div>
     <div

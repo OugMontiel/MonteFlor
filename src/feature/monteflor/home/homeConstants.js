@@ -15,7 +15,6 @@ export const MARCA = {
 export const RUTAS = {
   inicio: "/",
   monyMonty: "/MonyMonty",
-  documentacion: "/documentacion/MonyMonty",
 };
 
 export const TIEMPOS = {
@@ -34,7 +33,6 @@ export const SECCIONES_NAV = [
 export const ACCIONES = {
   navegacion: "Secciones",
   abrirMenu: "Ver secciones",
-  documentacion: "Documentación",
   conocerProducto: "Conocer MonyMonty",
 };
 
@@ -108,9 +106,5 @@ export const FOOTER = [
   {
     titulo: "Productos",
     enlaces: [{texto: "MonyMonty", ruta: RUTAS.monyMonty}],
-  },
-  {
-    titulo: "Recursos",
-    enlaces: [{texto: "Documentación", ruta: RUTAS.documentacion}],
   },
 ];

@@ -47,14 +47,6 @@ function navegar(id) {
       </nav>
 
       <div class="col-start-3 flex items-center justify-end gap-2">
-        <Button
-          :as="RouterLink"
-          :to="RUTAS.documentacion"
-          :label="ACCIONES.documentacion"
-          class="hidden! sm:inline-flex!"
-          text
-          severity="secondary"
-        />
         <Button :as="RouterLink" :to="RUTAS.monyMonty" :label="ACCIONES.conocerProducto" class="whitespace-nowrap" />
         <Button
           class="lg:hidden!"
@@ -89,16 +81,6 @@ function navegar(id) {
           {{ seccion.etiqueta }}
         </a>
       </nav>
-      <template #footer>
-        <Button
-          :as="RouterLink"
-          :to="RUTAS.documentacion"
-          :label="ACCIONES.documentacion"
-          class="w-full sm:hidden!"
-          outlined
-          severity="secondary"
-        />
-      </template>
     </Drawer>
   </header>
 </template>
