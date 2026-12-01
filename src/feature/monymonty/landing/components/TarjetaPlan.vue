@@ -7,18 +7,16 @@ import Tag from "primevue/tag";
 import IconoMm from "./base/IconoMm.vue";
 import {useMovimientoReducido} from "../composables/useMovimientoReducido.js";
 import {useVueloCarrito} from "../composables/useVueloCarrito.js";
-import {precioDePlan, urlRegistro} from "../logic/planes.js";
+import {urlRegistro} from "../logic/planes.js";
 import {CARD_DT} from "../landingConstants.js";
 
 const props = defineProps({
   plan: {type: Object, required: true},
-  periodo: {type: String, required: true},
 });
 
 const reducido = useMovimientoReducido();
 const {lanzar} = useVueloCarrito();
 
-const precio = computed(() => precioDePlan(props.plan, props.periodo));
 const destino = computed(() => urlRegistro(props.plan.id));
 
 function irARegistro() {
@@ -55,14 +53,7 @@ function alElegir(evento) {
         class="absolute -top-3 left-[22px]"
       />
       <div class="flex h-full flex-col gap-3">
-        <h3 class="m-0 text-xl leading-7 font-bold">{{ plan.nombre }}</h3>
-        <div>
-          <span class="text-[36px] leading-10 font-extrabold tracking-[-0.02em] tabular-nums" :style="{color: plan.color}">{{
-            precio.precio
-          }}</span>
-          <span class="text-[13px] text-(--p-mm-ink-muted)">{{ precio.periodo }}</span>
-          <div class="min-h-4 text-xs text-(--p-mm-ink-muted)">{{ precio.nota }}</div>
-        </div>
+        <h3 class="m-0 text-2xl leading-8 font-extrabold tracking-[-0.02em]" :style="{color: plan.color}">{{ plan.nombre }}</h3>
         <p class="m-0 text-[13px] text-(--p-mm-ink-muted)">{{ plan.descripcion }}</p>
         <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[13px]">
           <li v-for="beneficio in plan.beneficios" :key="beneficio" class="flex items-start gap-2">
