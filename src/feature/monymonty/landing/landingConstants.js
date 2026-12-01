@@ -2,10 +2,12 @@ import {DateTime} from "luxon";
 
 import logoMonyMonty from "@/assets/img/MonyMontySinFondo3.png";
 import isotipoMonyMonty from "@/assets/img/MonyMontySinFondo2.png";
-import {MOSTRAR_DOCS} from "@/config/entorno.js";
 
 // ---------- Metadatos y enlaces ----------
 const URL_APP = import.meta.env.VITE_MONYMONTY_APP_URL ?? "";
+// Las variables de entorno llegan como texto: se compara con "true" para obtener un booleano.
+// Muestra la documentación técnica (enlace del footer y rutas /documentacion).
+export const MOSTRAR_DOCS = import.meta.env.VITE_MOSTRAR_DOCS === "true";
 
 export const MARCA = {
   nombre: "MonyMonty",
@@ -17,10 +19,12 @@ export const MARCA = {
 };
 
 export const RUTAS_APP = {
-  login: `${URL_APP}/login`,
-  registro: `${URL_APP}/registro`,
-  terminos: `${URL_APP}/terminos`,
-  privacidad: `${URL_APP}/privacidad`,
+  // Rutas reales del router de MonyMonty: el login es su raíz
+  login: `${URL_APP}/`,
+  registro: `${URL_APP}/crearCuenta`,
+  // Términos y privacidad son modales del pie del login: ?legal= los abre al cargar
+  terminos: `${URL_APP}/?legal=terminos`,
+  privacidad: `${URL_APP}/?legal=privacidad`,
   mentores: `${URL_APP}/mentores`,
 };
 
@@ -74,10 +78,10 @@ export const HERO = {
   palabras: ["en orden.", "con plan.", "creciendo.", "sin estrés."],
   descripcion:
     "Registra cada peso en segundos, pregunta “¿me alcanza?” antes de comprar y aprende a decidir mejor. Funciona con tu moneda, tus cuentas y tu forma de ahorrar, estés donde estés.",
-  ctaPrincipal: "Empezar gratis",
+  ctaPrincipal: "Empezar ahora",
   ctaSecundario: "Ver cómo funciona",
   garantias: [
-    {icono: "checkmark-circle", texto: "14 días gratis"},
+    {icono: "checkmark-circle", texto: "7 días para probar Premium"},
     {icono: "shield-checkmark", texto: "No pedimos claves del banco"},
   ],
 };
@@ -270,19 +274,13 @@ export const CIFRAS = [
 // ---------- Planes ----------
 export const PLANES = {
   sobretitulo: "Planes",
-  titulo: "Empieza gratis, crece cuando quieras",
-  periodos: [
-    {valor: "mensual", etiqueta: "Mensual"},
-    {valor: "anual", etiqueta: "Anual · ahorra hasta 28 %"},
-  ],
-  aviso: "Paga con tarjeta o con el método local de tu país. Cancela cuando quieras.",
+  titulo: "Empieza hoy, crece cuando quieras",
+  aviso:
+    "Al crear tu cuenta ves el precio de cada plan en tu moneda. Paga con tarjeta o con el método local de tu país y cancela cuando quieras.",
   lista: [
     {
       id: "free",
       nombre: "Free",
-      mensual: "$ 0",
-      anual: "$ 0",
-      equivalente: "",
       descripcion: "Para ordenar lo básico y crear el hábito.",
       color: "var(--p-mm-ink)",
       borde: "var(--p-mm-line)",
@@ -294,9 +292,6 @@ export const PLANES = {
     {
       id: "basic",
       nombre: "Basic",
-      mensual: "",
-      anual: "",
-      equivalente: "",
       descripcion: "Para planear el mes, salir de deudas y ahorrar.",
       color: "var(--p-mm-info)",
       borde: "var(--p-mm-line)",
@@ -306,11 +301,8 @@ export const PLANES = {
       beneficios: ["Presupuesto, deudas y metas", "Ahorro en grupo", "Reportes · Aprende 1 al 8"],
     },
     {
-      id: "pro",
-      nombre: "Pro",
-      mensual: "",
-      anual: "",
-      equivalente: "",
+      id: "premium",
+      nombre: "Premium",
       descripcion: "Todo el contenido, talleres y modo independiente.",
       color: "var(--p-mm-brand-ink)",
       borde: "var(--p-mm-brand-strong)",
@@ -319,30 +311,7 @@ export const PLANES = {
       etiqueta: {texto: "Más elegido", severidad: "warn"},
       beneficios: ["Todo Basic sin límites", "Aprende completo y talleres"],
     },
-    {
-      id: "max",
-      nombre: "Max",
-      mensual: "",
-      anual: "",
-      equivalente: "",
-      descripcion: "Todo lo de Pro, sin límites.",
-      color: "var(--p-mm-ai)",
-      borde: "var(--p-mm-ai)",
-      destacado: false,
-      cta: "Probar 7 días",
-      beneficios: ["Todo lo de Pro"],
-    },
   ],
-};
-
-export const TEXTOS_PRECIO = {
-  gratis: "",
-  mes: " / mes",
-  anio: " / año",
-  equivale: "Equivale a",
-  alMes: "al mes",
-  oAnual: "O",
-  alAnio: "al año",
 };
 
 // ---------- Seguridad ----------
@@ -354,7 +323,6 @@ export const SEGURIDAD = [
     titulo: "Privacidad por país",
     detalle: "Cumplimos la ley de datos de tu país. Tú decides qué se usa y puedes borrarlo.",
   },
-  {icono: "eye-off", titulo: "Cero publicidad", detalle: "Tus datos no se venden ni se comparten."},
 ];
 
 // ---------- Preguntas frecuentes ----------
@@ -388,7 +356,8 @@ export const PREGUNTAS = {
     {
       icono: "globe",
       pregunta: "¿Sirve en mi país y en mi moneda?",
-      respuesta: "Sí. Eliges tu moneda al empezar y puedes tener cuentas en varias. Los precios del plan se muestran en tu moneda local.",
+      respuesta:
+        "Sí. Eliges tu moneda al empezar y puedes tener cuentas en varias. Los precios del plan los ves en tu moneda local al crear tu cuenta.",
     },
   ],
 };
@@ -398,7 +367,7 @@ export const CTA = {
   iniciarSesion: "Iniciar sesión",
   crearCuenta: "Crear cuenta",
   tituloFinal: "Tu primer movimiento está a un clic.",
-  descripcionFinal: "Crea tu cuenta en menos de un minuto y prueba Pro 14 días sin pagar.",
+  descripcionFinal: "Crea tu cuenta en menos de un minuto y prueba Premium durante 7 días.",
   navegacion: "Secciones",
   abrirMenu: "Ver secciones",
 };
