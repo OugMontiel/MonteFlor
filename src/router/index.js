@@ -1,61 +1,65 @@
 import {createRouter, createWebHistory} from "vue-router";
 
 // Rutas Principales
-import Home from "@/views/paginaWeb/home.vue";
-import Document from "@/views/paginaDocumentacion/documentation.vue";
+import HomeMonteFlor from "@/feature/monteflor/home/HomeMonteFlor.vue";
+import LandingMonyMonty from "@/feature/monymonty/landing/LandingMonyMonty.vue";
+import {MOSTRAR_DOCS} from "@/feature/monymonty/landing/landingConstants.js";
 
-// Rutas hijas de Documentacion
-import MonyMonty from "@/views/paginaDocumentacion/MonyMonty/principal.vue";
-import MonteFlor from "@/views/paginaDocumentacion/MonteFlor/principal.vue";
-
-// Rutas hijas de MonyMonty
-import MonyMontyApi from "@/views/paginaDocumentacion/MonyMonty/api/api.vue";
-import MonyMontyApiUser from "@/views/paginaDocumentacion/MonyMonty/api/apiUser.vue";
-import MonyMontyApiAuth from "@/views/paginaDocumentacion/MonyMonty/api/apiAuth.vue";
+// Documentación técnica: solo existe cuando MOSTRAR_DOCS es true (desarrollo).
+// Las vistas se cargan con import() para que no entren al bundle de producción.
+const rutasDocumentacion = MOSTRAR_DOCS
+  ? [
+      {
+        path: "/documentacion",
+        name: "documentacion",
+        component: () => import("@/views/paginaDocumentacion/documentation.vue"),
+        children: [
+          {
+            path: "MonyMonty",
+            name: "monyMonty",
+            component: () => import("@/views/paginaDocumentacion/MonyMonty/principal.vue"),
+            children: [
+              {
+                path: "",
+                name: "monyMontyHome",
+                component: () => import("@/views/paginaDocumentacion/MonyMonty/api/api.vue"),
+              },
+              {
+                path: "ApiUser",
+                name: "monyMontyApiUser",
+                component: () => import("@/views/paginaDocumentacion/MonyMonty/api/apiUser.vue"),
+              },
+              {
+                path: "ApiAuth",
+                name: "monyMontyApiAuth",
+                component: () => import("@/views/paginaDocumentacion/MonyMonty/api/apiAuth.vue"),
+              },
+            ],
+          },
+        ],
+      },
+    ]
+  : // En producción cualquier /documentacion vuelve al landing de MonyMonty.
+    [{path: "/documentacion/:resto(.*)*", redirect: "/MonyMonty"}];
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    // Página principal de MonteFlor (trae su propio header y footer)
     {
       path: "/",
       name: "home",
-      component: Home,
+      component: HomeMonteFlor,
     },
-    // Vista estática de la documentación
+
+    // Landing pública de MonyMonty (trae su propio header y footer)
     {
-      path: "/documentacion",
-      name: "documentacion",
-      component: Document,
-      children: [
-        {
-          path: "MonyMonty",
-          name: "monyMonty",
-          component: MonyMonty,
-          children: [
-            {
-              path: "",
-              name: "monyMontyHome",
-              component: MonyMontyApi,
-            },
-            {
-              path: "ApiUser",
-              name: "monyMontyApiUser",
-              component: MonyMontyApiUser,
-            },
-            {
-              path: "ApiAuth",
-              name: "monyMontyApiAuth",
-              component: MonyMontyApiAuth,
-            },
-          ],
-        },
-        {
-          path: "MonteFlor",
-          name: "monteFlor",
-          component: MonteFlor,
-        },
-      ],
+      path: "/MonyMonty",
+      name: "MonyMonty",
+      component: LandingMonyMonty,
     },
+
+    ...rutasDocumentacion,
   ],
 });
 
