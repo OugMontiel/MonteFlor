@@ -11,6 +11,11 @@ RUN npm ci --prefer-offline --no-audit
 
 # Compilación del código fuente
 COPY . .
+
+# Variables públicas de Vite inyectadas en tiempo de build (sin copiar .env al contexto)
+ARG VITE_MONYMONTY_APP_URL
+ARG VITE_MOSTRAR_DOCS=false
+
 RUN npm run build
 
 # ==========================================
