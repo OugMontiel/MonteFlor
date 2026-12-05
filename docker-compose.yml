@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
       target: production
+      args:
+        VITE_MONYMONTY_APP_URL: ${VITE_MONYMONTY_APP_URL:?Define VITE_MONYMONTY_APP_URL usando --env-file .env.production}
+        VITE_MOSTRAR_DOCS: ${VITE_MOSTRAR_DOCS:-false}
     image: monteflor-prod:latest
     container_name: monteflor_prod
     restart: unless-stopped
