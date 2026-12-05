@@ -28,3 +28,8 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Variables de entorno: ningún archivo .env se sube al repo
+.env
+.env.production
+.env.development

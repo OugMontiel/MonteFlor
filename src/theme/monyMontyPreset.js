@@ -1,0 +1,168 @@
+import {definePreset} from "@primeuix/themes";
+import Aura from "@primeuix/themes/aura";
+
+// Tokens del sistema de diseño MonyMonty (tokens.json) sobre Aura.
+// Los tokens propios quedan expuestos como variables CSS `--p-mm-*`.
+const MonyMontyPreset = definePreset(Aura, {
+  primitive: {
+    borderRadius: {
+      none: "0",
+      xs: "4px",
+      sm: "8px",
+      md: "12px",
+      lg: "18px",
+      xl: "26px",
+    },
+  },
+  semantic: {
+    primary: {
+      50: "#fff1eb",
+      100: "#ffdccc",
+      200: "#ffbfa3",
+      300: "#ff9b73",
+      400: "#ff7a4f",
+      500: "#f25c2f",
+      600: "#c9441a",
+      700: "#b23c15",
+      800: "#8f3013",
+      900: "#742812",
+      950: "#3a2016",
+    },
+    colorScheme: {
+      light: {
+        surface: {
+          0: "#ffffff",
+          50: "#f8f7f5",
+          100: "#f2f0ec",
+          200: "#e9e6e1",
+          300: "#e5e1db",
+          400: "#b9b2a9",
+          500: "#8f887f",
+          600: "#67625b",
+          700: "#4a4641",
+          800: "#2f2f2f",
+          900: "#1b1a18",
+          950: "#121110",
+        },
+        primary: {
+          color: "{primary.600}",
+          contrastColor: "#ffffff",
+          hoverColor: "{primary.700}",
+          activeColor: "{primary.800}",
+        },
+        text: {
+          color: "#2f2f2f",
+          mutedColor: "#67625b",
+        },
+      },
+      dark: {
+        surface: {
+          0: "#ffffff",
+          50: "#f4f1ec",
+          100: "#b3ada5",
+          200: "#8a847c",
+          300: "#6e675f",
+          400: "#4a4641",
+          500: "#33302c",
+          600: "#2e2b28",
+          700: "#24221f",
+          800: "#1b1a18",
+          900: "#121110",
+          950: "#0b0a09",
+        },
+        primary: {
+          color: "{primary.400}",
+          contrastColor: "#1b0d06",
+          hoverColor: "{primary.300}",
+          activeColor: "{primary.200}",
+        },
+        text: {
+          color: "#f4f1ec",
+          mutedColor: "#b3ada5",
+        },
+      },
+    },
+  },
+  components: {
+    card: {
+      root: {
+        borderRadius: "{border.radius.lg}",
+        shadow: "var(--p-mm-shadow-sm)",
+      },
+    },
+  },
+  extend: {
+    mm: {
+      catOrange: "#e4572e",
+      catTeal: "#0f8f8a",
+      catIndigo: "#5458d6",
+      catPlum: "#8b4fb3",
+      catAmber: "#c27c00",
+      catPink: "#c93f72",
+      catSky: "#2878c7",
+      catGreen: "#3d8a3a",
+      catSlate: "#5f6b7a",
+      ai: "#5b3a8c",
+      aiSoft: "#8e6ad6",
+      night: "#1d1b22",
+    },
+    colorScheme: {
+      light: {
+        mm: {
+          bg: "#f8f7f5",
+          surface: "#ffffff",
+          surface2: "#f2f0ec",
+          line: "#e5e1db",
+          ink: "#2f2f2f",
+          inkMuted: "#67625b",
+          inkSubtle: "#8a847c",
+          brand: "#f25c2f",
+          brandStrong: "#c9441a",
+          brandInk: "#b23c15",
+          brandSoft: "#ff9b73",
+          brandTint: "#fff1eb",
+          onBrand: "#ffffff",
+          income: "#077650",
+          incomeTint: "#e6f5ee",
+          expense: "#c4223f",
+          balance: "#4a4fd1",
+          warning: "#955900",
+          info: "#1a63bd",
+          infoTint: "#e8f1fc",
+          shadowSm: "0 1px 2px rgba(31, 24, 18, 0.06), 0 1px 1px rgba(31, 24, 18, 0.04)",
+          shadowMd: "0 10px 24px -8px rgba(31, 24, 18, 0.14), 0 2px 4px rgba(31, 24, 18, 0.05)",
+          shadowLg: "0 32px 64px -16px rgba(31, 24, 18, 0.28), 0 4px 12px rgba(31, 24, 18, 0.08)",
+        },
+      },
+      dark: {
+        mm: {
+          bg: "#121110",
+          surface: "#1b1a18",
+          surface2: "#24221f",
+          line: "#33302c",
+          ink: "#f4f1ec",
+          inkMuted: "#b3ada5",
+          inkSubtle: "#8a847c",
+          brand: "#ff6b3d",
+          brandStrong: "#ff7a4f",
+          brandInk: "#ffab8a",
+          brandSoft: "#ffab8a",
+          brandTint: "#3a2016",
+          onBrand: "#1b0d06",
+          income: "#3ccf91",
+          incomeTint: "#12291f",
+          expense: "#ff6b86",
+          balance: "#8d93ff",
+          warning: "#f2b544",
+          info: "#5ea8ff",
+          infoTint: "#14243a",
+          shadowSm: "0 1px 2px rgba(0, 0, 0, 0.5)",
+          shadowMd: "0 10px 24px -8px rgba(0, 0, 0, 0.6)",
+          shadowLg: "0 32px 64px -16px rgba(0, 0, 0, 0.75)",
+        },
+      },
+    },
+  },
+});
+
+export default MonyMontyPreset;

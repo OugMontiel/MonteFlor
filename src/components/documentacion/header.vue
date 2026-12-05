@@ -9,7 +9,6 @@ export default {
     <!-- menú -->
     <div class="menu-links">
       <router-link to="/documentacion/MonyMonty">MonyMonty</router-link>
-      <router-link to="/documentacion/MonteFlor">MonteFlor</router-link>
     </div>
   </header>
 </template>

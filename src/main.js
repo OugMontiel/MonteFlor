@@ -4,8 +4,8 @@ import {createApp} from "vue";
 import App from "./App.vue";
 import router from "./router";
 import PrimeVue from "primevue/config";
-import Aura from "@primeuix/themes/aura";
-import 'primeicons/primeicons.css';
+import MonyMontyPreset from "@/theme/monyMontyPreset.js";
+import "primeicons/primeicons.css";
 
 // Componentes primevue
 import Button from "primevue/button";
@@ -17,9 +17,9 @@ const app = createApp(App);
 app.use(router);
 app.use(PrimeVue, {
   theme: {
-    preset: Aura,
+    preset: MonyMontyPreset,
     options: {
-      darkModeSelector: '.app-dark'
+      darkModeSelector: ".app-dark",
     },
   },
 });

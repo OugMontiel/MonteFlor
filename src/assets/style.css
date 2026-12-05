@@ -1,5 +1,6 @@
 /* Importar iconos de Flaticon */
 @import "tailwindcss";
+@import "tailwindcss-primeui";
 
 :root {
   /* Tipografía y legibilidad */
@@ -81,27 +82,30 @@
   --color-borde-oscuro: #aaa;
 }
 
-/* Estilos globales */
-* {
-  /* padding: 0; /* Eliminar padding por defecto */
-  margin: 0; /* Eliminar margen por defecto */
-  border: 0; /* Eliminar borde por defecto */
-  box-sizing: border-box; /* Incluir padding y borde en el tamaño total */
-}
+/* Reset global en @layer base para que las utilidades de Tailwind (mx-auto, w-auto, border-*) puedan sobrescribirlo */
+@layer base {
+  /* Estilos globales */
+  * {
+    /* padding: 0; /* Eliminar padding por defecto */
+    margin: 0; /* Eliminar margen por defecto */
+    border: 0 solid; /* Eliminar borde por defecto sin anular el border-style de Tailwind */
+    box-sizing: border-box; /* Incluir padding y borde en el tamaño total */
+  }
 
-/* Estilos para imágenes */
-img {
-  width: 100%; /* Ancho completo */
-  height: auto; /* Mantener la proporción */
-  object-fit: contain; /* Ajustar la imagen sin recortarla */
-}
+  /* Estilos para imágenes */
+  img {
+    width: 100%; /* Ancho completo */
+    height: auto; /* Mantener la proporción */
+    object-fit: contain; /* Ajustar la imagen sin recortarla */
+  }
 
-/* Estilos para listas */
-li {
-  list-style: none; /* Eliminar viñetas de listas */
-}
+  /* Estilos para listas */
+  li {
+    list-style: none; /* Eliminar viñetas de listas */
+  }
 
-/* Estilos para enlaces */
-a {
-  text-decoration: none; /* Eliminar subrayado de enlaces */
+  /* Estilos para enlaces */
+  a {
+    text-decoration: none; /* Eliminar subrayado de enlaces */
+  }
 }
